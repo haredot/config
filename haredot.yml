@@ -1,0 +1,29 @@
+mixed-port: 7890
+allow-lan: true
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: "My-TCP-UDP-Node"
+    type: ss
+    server: 43.108.11.236
+    port: 8399
+    password: fqFO1arhAj1X
+    cipher: chacha20-ietf-poly1305
+    udp: true
+    timeout: 86400
+    fast-open: true
+
+proxy-groups:
+  - name: 代理
+    type: select
+    proxies:
+      - My-TCP-UDP-Node
+      - 直连
+  - name: 直连
+    type: select
+    proxies:
+      - DIRECT
+
+rules:
+  - MATCH,代理
